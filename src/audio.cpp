@@ -250,7 +250,7 @@ int loadRecords(Record list[], int maxCount)
     return n;
 }
 
-static void saveRecords(Record list[], int count)
+void saveRecords(Record list[], int count)
 {
     FILE *fp = fopen(rankFilePath(), "w");
     if (fp == NULL) return;

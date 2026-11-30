@@ -269,6 +269,7 @@ void generateCards(int cards[CARD_COUNT], int suits[CARD_COUNT], bool wantSolvab
 void hline(HDC dc, int x, int y, int w, COLORREF c, int t);
 void initFonts();
 int insertRecord(Record list[], int &count, const Record &rec, bool &newBest);
+void saveRecords(Record list[], int count);
 bool isTwentyFour(Fraction f);
 int loadRecords(Record list[], int maxCount);
 Fraction makeFraction(long long n, long long d);
@@ -279,6 +280,9 @@ void polySolid(HDC dc, const POINT *p, int n, COLORREF c);
 void resetState();
 void resumeBgm();
 int runSelfTest();
+
+/* 命令行自动对战：--autoplay <名字> [难度0/1/2]，用于批量生成演示数据 */
+int runAutoPlay(const char *name, int diff);
 bool sameNumberSet(const char *expr, const int cards[CARD_COUNT]);
 bool sfxOpen(int id);
 void shutdownAudio();

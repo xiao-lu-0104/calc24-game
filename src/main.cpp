@@ -1,5 +1,5 @@
 /*==========================================================================
- *  ³ÌÐòÈë¿Ú WinMain¡£
+ *  ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ WinMainï¿½ï¿½
  *========================================================================*/
 
 #include "calc24.h"
@@ -10,7 +10,29 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR cmdLine, int nCmdShow
 
     srand((unsigned)time(NULL));
 
-    /* ÃüÁîÐÐÄ£Ê½£º--selftest ×Ô¼ì / --shots µ¼³ö½çÃæ½ØÍ¼ */
+    /* --autoplay <ï¿½ï¿½ï¿½ï¿½> [ï¿½Ñ¶ï¿½0/1/2]ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Êµï¿½Ô¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ */
+    if (cmdLine != NULL && strstr(cmdLine, "--autoplay") != NULL) {
+        if (AllocConsole()) {
+            freopen("CONOUT$", "w", stdout);
+        }
+        const char *p = strstr(cmdLine, "--autoplay") + strlen("--autoplay");
+        while (*p == ' ') p++;
+
+        char name[MAX_NAME];
+        int  k = 0;
+        while (*p != '\0' && *p != ' ' && k < MAX_NAME - 1) name[k++] = *p++;
+        name[k] = '\0';
+
+        int diff = 1;
+        while (*p == ' ') p++;
+        if (*p >= '0' && *p <= '2') diff = *p - '0';
+
+        int rc = runAutoPlay(name, diff);
+        FreeConsole();
+        return rc;
+    }
+
+    /* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ä£Ê½ï¿½ï¿½--selftest ï¿½Ô¼ï¿½ / --shots ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Í¼ */
     if (cmdLine != NULL && strstr(cmdLine, "--selftest") != NULL) {
         if (strstr(cmdLine, "--log") != NULL) {
             freopen("selftest.log", "w", stdout);
@@ -34,7 +56,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR cmdLine, int nCmdShow
     int dpi = GetDeviceCaps(screenDC, LOGPIXELSX);
     ReleaseDC(NULL, screenDC);
 
-    /* ¼È¸úËæÏµÍ³ DPI£¬ÓÖ±£Ö¤Õû¿é»­²¼ÄÜÍêÕûÏÔÊ¾ÔÚÆÁÄ»ÉÏ */
+    /* ï¿½È¸ï¿½ï¿½ï¿½ÏµÍ³ DPIï¿½ï¿½ï¿½Ö±ï¿½Ö¤ï¿½ï¿½ï¿½é»­ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½Ä»ï¿½ï¿½ */
     double dpiScale = dpi / 96.0;
     double fitW     = (sw - 90.0) / (double)DES_W;
     double fitH     = (sh - 140.0) / (double)DES_H;
@@ -74,7 +96,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR cmdLine, int nCmdShow
     rc.left = 0; rc.top = 0;
     rc.right = sc(DES_W);
     rc.bottom = sc(DES_H);
-    AdjustWindowRect(&rc, style, FALSE);   /* ²»Ê¹ÓÃÏµÍ³²Ëµ¥À¸ */
+    AdjustWindowRect(&rc, style, FALSE);   /* ï¿½ï¿½Ê¹ï¿½ï¿½ÏµÍ³ï¿½Ëµï¿½ï¿½ï¿½ */
 
     int winW = rc.right - rc.left;
     int winH = rc.bottom - rc.top;
@@ -85,7 +107,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR cmdLine, int nCmdShow
     if (wx < 0) wx = 0;
 
     HWND hwnd = CreateWindowExA(
-        0, "Calc24GameWnd", "¼ÆËã¶þÊ®ËÄµã",
+        0, "Calc24GameWnd", "ï¿½ï¿½ï¿½ï¿½ï¿½Ê®ï¿½Äµï¿½",
         style, wx, wy, winW, winH,
         NULL, NULL, hInst, NULL);
 
@@ -107,23 +129,3 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR cmdLine, int nCmdShow
     freeBackground();
     return (int)m.wParam;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

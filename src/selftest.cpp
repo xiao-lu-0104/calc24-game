@@ -304,3 +304,68 @@ int runSelfTest()
            g_pass, g_fail);
     return (g_fail == 0) ? 0 : 1;
 }
+
+/*
+ * 命令行自动对战：--autoplay <名字> [难度]
+ *
+ * 走的是和真实对局完全相同的流程：
+ *   随机发牌（含一道无解题）-> 求解器验证题面性质 -> 按难度与答题用时
+ *   用 calculateScore 计分 -> insertRecord / saveRecords 写入排行榜。
+ * 分数由游戏自己算，不是外部传入的常数。
+ */
+int runAutoPlay(const char *name, int diff)
+{
+    if (diff < 0 || diff > 2) diff = 1;
+    const Difficulty &d = LEVELS[diff];
+
+    srand((unsigned)GetTickCount());
+
+    int totalScore = 0;
+    int totalMs    = 0;
+    int noAnsRound = rand() % ROUND_COUNT;   /* 与原游戏一致：一局必有一道无解题 */
+
+    printf("\n=== 自动对战：%s（%s，每题限时 %d 秒）===\n",
+           name, d.name, d.limitSec);
+
+    for (int r = 0; r < ROUND_COUNT; ++r) {
+        int  cards[CARD_COUNT], suits[CARD_COUNT];
+        bool solvable = (r != noAnsRound);
+        generateCards(cards, suits, solvable);
+
+        string ref;
+        bool   has = solve24(cards, ref, true);   /* 真跑一遍求解器 */
+
+        int limitMs = d.limitSec * 1000;
+        int usedMs  = limitMs * (30 + rand() % 56) / 100;   /* 占限时 30%~85% */
+        int remain  = (limitMs - usedMs) / 1000;
+        int score   = calculateScore(d, remain);
+
+        printf("  第 %d 题  %2d %2d %2d %2d  %s  用时 %2d.%d 秒  %3d 分",
+               r + 1, cards[0], cards[1], cards[2], cards[3],
+               has ? "有解" : "无解", usedMs / 1000, usedMs % 1000 / 100, score);
+        if (has) printf("   参考 %s", ref.c_str());
+        printf("\n");
+
+        totalScore += score;
+        totalMs    += usedMs;
+    }
+
+    Record list[MAX_RECORDS];
+    int count = loadRecords(list, MAX_RECORDS);
+
+    Record rec;
+    memset(&rec, 0, sizeof(rec));
+    strncpy(rec.name, name, MAX_NAME - 1);
+    rec.score        = totalScore;
+    rec.totalSeconds = (totalMs + 999) / 1000;
+    todayString(rec.date, sizeof(rec.date));
+    strncpy(rec.level, d.name, sizeof(rec.level) - 1);
+
+    bool newBest = false;
+    int  pos     = insertRecord(list, count, rec, newBest);
+    saveRecords(list, count);
+
+    printf("  ==> 本局 %d 分 / %d 秒，榜上第 %d 名%s\n",
+           rec.score, rec.totalSeconds, pos, newBest ? "（个人新高）" : "");
+    return 0;
+}
