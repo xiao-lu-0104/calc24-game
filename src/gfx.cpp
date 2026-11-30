@@ -4,6 +4,61 @@
 
 #include "calc24.h"
 
+/*==================== 绘图原语 ====================*/
+void fillRect(HDC dc, int x, int y, int w, int h, COLORREF c)
+{
+    RECT r;
+    r.left = x; r.top = y; r.right = x + w; r.bottom = y + h;
+    HBRUSH br = CreateSolidBrush(c);
+    FillRect(dc, &r, br);
+    DeleteObject(br);
+}
+
+/* 输出文字：fmt 常用 DT_LEFT/DT_CENTER/DT_RIGHT + DT_VCENTER|DT_SINGLELINE */
+void tx(HDC dc, const char *s, int x, int y, int w, int h,
+               HFONT f, COLORREF c, UINT fmt)
+{
+    HFONT      of = (HFONT)SelectObject(dc, f);
+    COLORREF   oc = SetTextColor(dc, c);
+    int        om = SetBkMode(dc, TRANSPARENT);
+    RECT       r;
+    r.left = x; r.top = y; r.right = x + w; r.bottom = y + h;
+    DrawTextA(dc, s, -1, &r, fmt | DT_NOPREFIX | DT_SINGLELINE);
+    SetBkMode(dc, om);
+    SetTextColor(dc, oc);
+    SelectObject(dc, of);
+}
+
+/* 输出单个 Unicode 字符（花色符号，避免源文件编码问题） */
+void txChar(HDC dc, wchar_t wc, int x, int y, int w, int h,
+                   HFONT f, COLORREF c, UINT fmt)
+{
+    HFONT      of = (HFONT)SelectObject(dc, f);
+    COLORREF   oc = SetTextColor(dc, c);
+    int        om = SetBkMode(dc, TRANSPARENT);
+    RECT       r;
+    r.left = x; r.top = y; r.right = x + w; r.bottom = y + h;
+    wchar_t    buf[2];
+    buf[0] = wc;
+    buf[1] = 0;
+    DrawTextW(dc, buf, 1, &r, fmt | DT_NOPREFIX | DT_SINGLELINE);
+    SetBkMode(dc, om);
+    SetTextColor(dc, oc);
+    SelectObject(dc, of);
+}
+
+/* 花色编号 0=黑桃 1=红心 2=方块 3=梅花 */
+wchar_t suitChar(int suit)
+{
+    static const wchar_t S[4] = { 0x2660, 0x2665, 0x2666, 0x2663 };
+    return S[suit & 3];
+}
+
+COLORREF suitColor(int suit)
+{
+    return (suit == 1 || suit == 2) ? COL_REDC : COL_BLACK;
+}
+
 /* 颜色在第二节定义：P_ 开头为浅色卡面主题 */
 
 void hline(HDC dc, int x, int y, int w, COLORREF c, int t)
