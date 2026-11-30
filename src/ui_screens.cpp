@@ -16,11 +16,11 @@ static const BtnDesc BTN_MENU[] = {
     { 884, 508, 178,  92, ID_M_RULES,  7, "" },   /* 游戏规则           */
     { 1068, 508, 178, 92, ID_M_EXIT,   7, "" },   /* 退出               */
     { 978, 616, 270, 112, ID_M_ABOUT,  7, "" },   /* 关于               */
-    { 336, 674, 100,  82, ID_M_SFX,    7, "" },   /* 音效开关           */
-    { 28, 26, 40, 40, ID_I_SFX,   8, "" },
-    { 78, 26, 40, 40, ID_I_RULES, 8, "" },
-    { 128, 26, 40, 40, ID_I_RANK, 8, "" },
-    { 178, 26, 40, 40, ID_I_NAME, 8, "" }
+    { 336, 664, 100,  82, ID_M_SFX,    7, "" },   /* 音效开关           */
+    { 28, 56, 40, 40, ID_I_SFX,   8, "" },
+    { 78, 56, 40, 40, ID_I_RULES, 8, "" },
+    { 128, 56, 40, 40, ID_I_RANK, 8, "" },
+    { 178, 56, 40, 40, ID_I_NAME, 8, "" }
 };
 static const int BTN_MENU_N = 12;
 
@@ -28,44 +28,44 @@ static const BtnDesc BTN_DIFF[] = {
     { 160, 210, 300, 270, ID_D_0, 3, "" },
     { 490, 210, 300, 270, ID_D_1, 3, "" },
     { 820, 210, 300, 270, ID_D_2, 3, "" },
-    { 28, 24, 44, 44, ID_D_BACK, 9, "" },
+    { 28, 54, 44, 44, ID_D_BACK, 9, "" },
     { 520, 560, 240, 54, ID_D_OK, 1, "应 用 并 返 回" }
 };
 static const int BTN_DIFF_N = 5;
 
 static const BtnDesc BTN_RANK[] = {
-    { 28, 24, 44, 44, ID_R_BACK, 9, "" }
+    { 28, 54, 44, 44, ID_R_BACK, 9, "" }
 };
 static const int BTN_RANK_N = 1;
 
 static const BtnDesc BTN_RULES[] = {
-    { 28, 24, 44, 44, ID_U_BACK, 9, "" }
+    { 28, 54, 44, 44, ID_U_BACK, 9, "" }
 };
 static const int BTN_RULES_N = 1;
 
 static const BtnDesc BTN_NAME[] = {
-    { 28, 24, 44, 44, ID_N_BACK, 9, "" },
+    { 28, 54, 44, 44, ID_N_BACK, 9, "" },
     { 450, 418, 180, 52, ID_N_OK,   1, "确  定" },
     { 650, 418, 180, 52, ID_N_SKIP, 0, "跳  过" }
 };
 static const int BTN_NAME_N = 3;
 
 static const BtnDesc BTN_GAME_INPUT[] = {
-    { 28, 24, 44, 44, ID_G_BACK, 9, "" },
+    { 28, 54, 44, 44, ID_G_BACK, 9, "" },
     { 774, 510, 126, 36, ID_G_NOANS,  4, "本题无解" },
     { 774, 554, 186, 46, ID_G_SUBMIT, 1, "提  交" }
 };
 static const int BTN_GAME_INPUT_N = 3;
 
 static const BtnDesc BTN_GAME_RESULT[] = {
-    { 28, 24, 44, 44, ID_G_BACK, 9, "" },
+    { 28, 54, 44, 44, ID_G_BACK, 9, "" },
     { 540, 624, 200, 56, ID_G_NEXT, 1, "下 一 题" },
     { 760, 624, 180, 56, ID_G_BACK2, 5, "返回主菜单" }
 };
 static const int BTN_GAME_RESULT_N = 3;
 
 static const BtnDesc BTN_SUMMARY[] = {
-    { 28, 24, 44, 44, ID_S_BACK, 9, "" },
+    { 28, 54, 44, 44, ID_S_BACK, 9, "" },
     { 300, 600, 200, 56, ID_S_AGAIN, 1, "再 来 一 局" },
     { 530, 600, 200, 56, ID_S_RANK,  0, "查看排行榜" },
     { 760, 600, 200, 56, ID_S_MENU,  5, "返回主菜单" }
@@ -154,6 +154,14 @@ static void drawButton(HDC dc, const BtnDesc &b, bool hover, bool press)
     }
 }
 
+/* 深色小字压在花纹上时补一层白色投影，保证可读 */
+static void txShadow(HDC dc, const char *s, int x, int y, int w, int h,
+                     HFONT f, COLORREF c, UINT fmt)
+{
+    tx(dc, s, x + 1, y + 1, w, h, f, RGB(255, 255, 255), fmt);
+    tx(dc, s, x, y, w, h, f, c, fmt);
+}
+
 static void drawAllButtons(HDC dc)
 {
     int n = 0;
@@ -178,7 +186,7 @@ static void drawAllButtons(HDC dc)
                 DeleteObject(pn);
             }
             drawIcon(dc, iconKindOfId(bs[i].id), cx, cy, 30,
-                     hover ? P_PINK : RGB(226, 230, 235));
+                     hover ? P_PINK : P_INK);
         } else if (bs[i].style == 9) {
             int cx = bs[i].x + bs[i].w / 2;
             int cy = bs[i].y + bs[i].h / 2;
@@ -191,7 +199,7 @@ static void drawAllButtons(HDC dc)
                 SelectObject(dc, op);
                 DeleteObject(pn);
             }
-            drawIcon(dc, 10, cx, cy, 26, hover ? P_PINK : RGB(228, 232, 237));
+            drawIcon(dc, 10, cx, cy, 26, hover ? P_PINK : P_INK);
         } else {
             drawButton(dc, bs[i], hover, press);
         }
@@ -208,33 +216,33 @@ static void menuTopBar(HDC dc)
     char date[64];
     snprintf(date, sizeof(date), "%04d/%02d/%02d  %02d:%02d",
              st.wYear, st.wMonth, st.wDay, st.wHour, st.wMinute);
-    tx(dc, date, 980, 12, 268, 20, F_CAP, RGB(168, 174, 182),
+    tx(dc, date, 980, 48, 268, 20, F_CAP, RGB(96, 102, 110),
        DT_RIGHT | DT_TOP | DT_SINGLELINE);
 
     const int gx[3] = { 940, 1050, 1160 };
     char buf[32];
 
-    diamond(dc, gx[0] + 17, 50, 9, RGB(86, 156, 206), true);
-    diamond(dc, gx[1] + 17, 50, 9, P_PINK, false);
-    diamond(dc, gx[2] + 17, 50, 9, P_GOLD, false);
+    diamond(dc, gx[0] + 17, 86, 9, RGB(86, 156, 206), true);
+    diamond(dc, gx[1] + 17, 86, 9, P_PINK, false);
+    diamond(dc, gx[2] + 17, 86, 9, P_GOLD, false);
 
     snprintf(buf, sizeof(buf), "%d", g.totalScore);
-    tx(dc, buf, gx[0] + 34, 34, 90, 28, F_NUM_M, P_WHITE, DT_LEFT | DT_TOP);
-    tx(dc, "总分", gx[0] + 34, 66, 60, 18, F_SMALL, RGB(150, 156, 164),
+    tx(dc, buf, gx[0] + 34, 70, 90, 28, F_NUM_M, P_INK, DT_LEFT | DT_TOP);
+    tx(dc, "总分", gx[0] + 34, 100, 60, 18, F_SMALL, RGB(96, 102, 110),
        DT_LEFT | DT_TOP);
 
     snprintf(buf, sizeof(buf), "%d", bestScore());
-    tx(dc, buf, gx[1] + 34, 34, 90, 28, F_NUM_M, P_WHITE, DT_LEFT | DT_TOP);
-    tx(dc, "最高", gx[1] + 34, 66, 60, 18, F_SMALL, RGB(150, 156, 164),
+    tx(dc, buf, gx[1] + 34, 70, 90, 28, F_NUM_M, P_INK, DT_LEFT | DT_TOP);
+    tx(dc, "最高", gx[1] + 34, 100, 60, 18, F_SMALL, RGB(96, 102, 110),
        DT_LEFT | DT_TOP);
 
-    tx(dc, LEVELS[g.diff].name, gx[2] + 34, 36, 70, 26, F_H3, P_WHITE,
+    tx(dc, LEVELS[g.diff].name, gx[2] + 34, 72, 70, 26, F_H3, P_INK,
        DT_LEFT | DT_TOP);
-    tx(dc, "难度", gx[2] + 34, 66, 60, 18, F_SMALL, RGB(150, 156, 164),
+    tx(dc, "难度", gx[2] + 34, 100, 60, 18, F_SMALL, RGB(96, 102, 110),
        DT_LEFT | DT_TOP);
 
-    hline(dc, 916, 84, 332, RGB(84, 92, 102), 1);
-    vline(dc, 916, 70, 15, RGB(120, 128, 138), 2);
+    hline(dc, 916, 118, 332, RGB(176, 132, 150), 1);
+    vline(dc, 916, 104, 15, RGB(176, 132, 150), 2);
 }
 
 static void menuLeftColumn(HDC dc)
@@ -251,62 +259,42 @@ static void menuLeftColumn(HDC dc)
     tx(dc, "24", 140, 100, 440, 300, F_WATER, RGB(255, 216, 230),
        DT_LEFT | DT_TOP);
 
-    const int cx = 112, cy = 470, r = 45;
-    HBRUSH br = CreateSolidBrush(RGB(16, 19, 24));
-    HBRUSH ob = (HBRUSH)SelectObject(dc, br);
-    HPEN   pn = CreatePen(PS_SOLID, 2, RGB(226, 230, 235));
-    HPEN   op = (HPEN)SelectObject(dc, pn);
-    Ellipse(dc, cx - r, cy - r, cx + r, cy + r);
-    SelectObject(dc, ob);
-    SelectObject(dc, op);
-    DeleteObject(br);
-    DeleteObject(pn);
-
-    arcPoly(dc, cx, cy, r - 1, 200, 340, P_GOLD, 4);
-
-    char lv[8];
-    snprintf(lv, sizeof(lv), "%02d", playerLevel());
-    tx(dc, lv, cx - 45, cy - 30, 90, 46, F_NUM_L, P_WHITE,
-       DT_CENTER | DT_VCENTER | DT_SINGLELINE);
-    tx(dc, "L V", cx - 30, cy + 22, 60, 16, F_CAP, RGB(190, 196, 203),
-       DT_CENTER | DT_TOP | DT_SINGLELINE);
-
-    tx(dc, g.player[0] ? g.player : "玩家", 58, 516, 300, 42, F_HERO,
+    tx(dc, g.player[0] ? g.player : "玩家", 58, 486, 300, 56, F_HERO,
        RGB(88, 18, 44), DT_LEFT | DT_TOP | DT_SINGLELINE);
-    tx(dc, "ID: LOCAL-0001", 58, 558, 260, 18, F_CAP, RGB(122, 28, 60),
+    tx(dc, "ID: LOCAL-0001", 58, 548, 260, 18, F_CAP, RGB(122, 28, 60),
        DT_LEFT | DT_TOP | DT_SINGLELINE);
 
-    paperCard(dc, 56, 586, 478, 76, 8, RGB(14, 17, 22), RGB(190, 196, 204), 1, false);
-    tx(dc, "V O I C E", 70, 591, 100, 14, F_CAP, P_PINK, DT_LEFT | DT_TOP);
-    tx(dc, "四条运算，二十四点。", 70, 608, 440, 24, F_BODY, P_WHITE,
+    paperCard(dc, 56, 576, 478, 76, 8, RGB(14, 17, 22), RGB(190, 196, 204), 1, false);
+    tx(dc, "V O I C E", 70, 581, 100, 14, F_CAP, P_PINK, DT_LEFT | DT_TOP);
+    tx(dc, "四条运算，二十四点。", 70, 598, 440, 24, F_BODY, P_WHITE,
        DT_LEFT | DT_TOP | DT_SINGLELINE);
-    tx(dc, "限时之内，一算即中。", 70, 634, 440, 24, F_BODY,
+    tx(dc, "限时之内，一算即中。", 70, 624, 440, 24, F_BODY,
        RGB(206, 211, 218), DT_LEFT | DT_TOP | DT_SINGLELINE);
 
-    cutFill(dc, 61, 679, 268, 82, 8, RGB(8, 10, 14));
-    cutFill(dc, 56, 674, 268, 82, 8, RGB(18, 15, 20));
-    POINT tag[4] = { { 300, 674 }, { 324, 674 }, { 324, 756 }, { 292, 756 } };
+    cutFill(dc, 61, 669, 268, 82, 8, RGB(8, 10, 14));
+    cutFill(dc, 56, 664, 268, 82, 8, RGB(18, 15, 20));
+    POINT tag[4] = { { 300, 664 }, { 324, 664 }, { 324, 746 }, { 292, 746 } };
     polySolid(dc, tag, 4, P_PINK);
-    tx(dc, "B E S T   R E C O R D", 70, 681, 200, 14, F_CAP,
+    tx(dc, "B E S T   R E C O R D", 70, 671, 200, 14, F_CAP,
        RGB(255, 235, 242), DT_LEFT | DT_TOP);
     {
         char b[48];
         snprintf(b, sizeof(b), "最高 %d 分", bestScore());
-        tx(dc, b, 70, 696, 220, 34, F_H2, P_WHITE, DT_LEFT | DT_TOP);
+        tx(dc, b, 70, 686, 220, 34, F_H2, P_WHITE, DT_LEFT | DT_TOP);
     }
-    tx(dc, bestScore() > 0 ? "BEST RECORD" : "NO RECORD YET", 70, 732, 220, 16,
+    tx(dc, bestScore() > 0 ? "BEST RECORD" : "NO RECORD YET", 70, 722, 220, 16,
        F_CAP, RGB(255, 226, 236), DT_LEFT | DT_TOP);
 
-    paperCard(dc, 336, 674, 100, 82, 6, P_PAPER, P_INK, 1, true);
-    if (slotHover(7)) cutBorder(dc, 334, 672, 104, 86, 8, P_PINK, 2);
-    drawIcon(dc, g_sfxOn ? 6 : 7, 386, 700, 20, P_INK);
-    tx(dc, g_sfxOn ? "音效 开" : "音效 关", 336, 716, 100, 22, F_SMALL, P_INK,
+    paperCard(dc, 336, 664, 100, 82, 6, P_PAPER, P_INK, 1, true);
+    if (slotHover(7)) cutBorder(dc, 334, 662, 104, 86, 8, P_PINK, 2);
+    drawIcon(dc, g_sfxOn ? 6 : 7, 386, 690, 20, P_INK);
+    tx(dc, g_sfxOn ? "音效 开" : "音效 关", 336, 706, 100, 22, F_SMALL, P_INK,
        DT_CENTER | DT_VCENTER | DT_SINGLELINE);
 
-    paperCard(dc, 444, 674, 90, 82, 6, RGB(30, 35, 42), RGB(120, 128, 136), 1, true);
-    tx(dc, "3", 444, 688, 90, 30, F_NUM_M, P_WHITE,
+    paperCard(dc, 444, 664, 90, 82, 6, RGB(30, 35, 42), RGB(120, 128, 136), 1, true);
+    tx(dc, "3", 444, 678, 90, 30, F_NUM_M, P_WHITE,
        DT_CENTER | DT_VCENTER | DT_SINGLELINE);
-    tx(dc, "题 / 局", 444, 720, 90, 18, F_SMALL, RGB(190, 196, 203),
+    tx(dc, "题 / 局", 444, 710, 90, 18, F_SMALL, RGB(190, 196, 203),
        DT_CENTER | DT_VCENTER | DT_SINGLELINE);
 }
 
@@ -483,9 +471,9 @@ static void menuTooltip(HDC dc)
     if (g_hoverSlot >= 8 && g_hoverSlot <= 11) {
         int i = g_hoverSlot - 8;
         int x = 28 + i * 50 - 20;
-        fillRect(dc, x, 72, 64, 24, RGB(18, 21, 26));
-        hline(dc, x, 72, 64, P_PINK, 2);
-        tx(dc, TIP[i], x, 72, 64, 24, F_SMALL, P_WHITE,
+        fillRect(dc, x, 102, 64, 24, RGB(18, 21, 26));
+        hline(dc, x, 102, 64, P_PINK, 2);
+        tx(dc, TIP[i], x, 102, 64, 24, F_SMALL, P_WHITE,
            DT_CENTER | DT_VCENTER | DT_SINGLELINE);
     }
 }
@@ -507,9 +495,9 @@ static void drawMenuScreen(HDC dc)
 static void drawDiffScreen(HDC dc)
 {
     drawBackdrop(dc);
-    tx(dc, "难度设置", 94, 20, 320, 40, F_H2, P_WHITE, DT_LEFT | DT_TOP);
-    tx(dc, "D I F F I C U L T Y   S E L E C T", 96, 58, 360, 16, F_CAP,
-       RGB(150, 157, 166), DT_LEFT | DT_TOP);
+    tx(dc, "难度设置", 94, 48, 320, 40, F_H2, P_INK, DT_LEFT | DT_TOP);
+    tx(dc, "D I F F I C U L T Y   S E L E C T", 96, 86, 360, 16, F_CAP,
+       RGB(96, 102, 110), DT_LEFT | DT_TOP);
 
     static const char *NAME[3] = { "简单", "普通", "困难" };
     static const char *EN[3]   = { "E A S Y", "N O R M A L", "H A R D" };
@@ -678,42 +666,42 @@ static void drawGameScreen(HDC dc)
 {
     const Difficulty &d = LEVELS[g.diff];
     drawBackdrop(dc);
-    tx(dc, "24", 250, 110, 500, 340, F_WATER, RGB(252, 226, 236),
+    tx(dc, "24", 250, 118, 500, 340, F_WATER, RGB(252, 226, 236),
        DT_LEFT | DT_TOP);
 
-    tx(dc, "限时训练", 94, 18, 300, 38, F_H2, P_WHITE, DT_LEFT | DT_TOP);
-    tx(dc, "T E R M I N A L   / /   R O U N D", 96, 56, 360, 16, F_CAP,
-       RGB(150, 157, 166), DT_LEFT | DT_TOP);
+    tx(dc, "限时训练", 94, 46, 300, 38, F_H2, P_INK, DT_LEFT | DT_TOP);
+    tx(dc, "T E R M I N A L   / /   R O U N D", 96, 84, 360, 16, F_CAP,
+       RGB(96, 102, 110), DT_LEFT | DT_TOP);
 
     char buf[128];
     snprintf(buf, sizeof(buf), "第 %d / %d 题", g.round, ROUND_COUNT);
-    tx(dc, buf, 944, 18, 300, 34, F_H2, P_WHITE, DT_RIGHT | DT_TOP);
+    tx(dc, buf, 944, 46, 300, 34, F_H2, P_INK, DT_RIGHT | DT_TOP);
     snprintf(buf, sizeof(buf), "SCORE %d", g.totalScore);
-    tx(dc, buf, 944, 52, 300, 18, F_CAP, RGB(168, 174, 182), DT_RIGHT | DT_TOP);
+    tx(dc, buf, 944, 78, 300, 18, F_CAP, RGB(96, 102, 110), DT_RIGHT | DT_TOP);
 
-    tx(dc, "T I M E", 36, 96, 120, 16, F_CAP, RGB(150, 157, 166),
-       DT_LEFT | DT_TOP);
+    txShadow(dc, "T I M E", 36, 106, 120, 16, F_CAP, P_INK2,
+             DT_LEFT | DT_TOP);
     int sec = (g.remainMs + 999) / 1000;
     if (sec < 0) sec = 0;
     snprintf(buf, sizeof(buf), "%d", sec);
-    tx(dc, buf, 1164, 86, 80, 34, F_NUM_M, P_WHITE, DT_RIGHT | DT_TOP);
+    tx(dc, buf, 1164, 86, 80, 34, F_NUM_M, P_INK, DT_RIGHT | DT_TOP);
 
     int ratio = (g.limitMs > 0) ? (g.remainMs * 100 / g.limitMs) : 0;
     if (ratio < 0) ratio = 0;
     if (ratio > 100) ratio = 100;
-    fillRect(dc, 36, 118, 1208, 8, RGB(58, 66, 76));
+    fillRect(dc, 36, 126, 1208, 8, RGB(58, 66, 76));
     if (ratio > 0) {
         COLORREF barC = P_PINK;
         if (ratio <= 25) barC = RGB(220, 70, 82);
         else if (ratio <= 55) barC = P_GOLD;
-        fillRect(dc, 36, 118, 1208 * ratio / 100, 8, barC);
+        fillRect(dc, 36, 126, 1208 * ratio / 100, 8, barC);
     }
     for (int i = 1; i < 10; ++i)
-        vline(dc, 36 + 1208 * i / 10, 118, 8, RGB(22, 26, 32), 1);
+        vline(dc, 36 + 1208 * i / 10, 126, 8, RGB(22, 26, 32), 1);
 
     snprintf(buf, sizeof(buf), "难度 %s  ·  每题 %d 秒", d.name, d.limitSec);
-    tx(dc, buf, 36, 134, 300, 20, F_SMALL, RGB(88, 18, 44),
-       DT_LEFT | DT_TOP);
+    txShadow(dc, buf, 36, 138, 300, 20, F_SMALL, RGB(88, 18, 44),
+             DT_LEFT | DT_TOP);
 
     const int cw = 160, ch = 220, gap = 24;
     int x0 = (DES_W - (cw * CARD_COUNT + gap * (CARD_COUNT - 1))) / 2;
@@ -794,9 +782,9 @@ static void drawGameScreen(HDC dc)
 static void drawNameScreen(HDC dc)
 {
     drawBackdrop(dc);
-    tx(dc, "玩家登记", 94, 20, 300, 40, F_H2, P_WHITE, DT_LEFT | DT_TOP);
-    tx(dc, "P L A Y E R   R E G I S T R A T I O N", 96, 58, 380, 16, F_CAP,
-       RGB(150, 157, 166), DT_LEFT | DT_TOP);
+    tx(dc, "玩家登记", 94, 48, 300, 40, F_H2, P_INK, DT_LEFT | DT_TOP);
+    tx(dc, "P L A Y E R   R E G I S T R A T I O N", 96, 86, 380, 16, F_CAP,
+       RGB(96, 102, 110), DT_LEFT | DT_TOP);
 
     paperCard(dc, 380, 180, 520, 380, 12, P_PAPER, P_INK, 2, true);
     tx(dc, "留下你的名字", 420, 204, 400, 38, F_H1, P_INK, DT_LEFT | DT_TOP);
@@ -828,9 +816,9 @@ static void drawNameScreen(HDC dc)
 static void drawSummaryScreen(HDC dc)
 {
     drawBackdrop(dc);
-    tx(dc, "本局结算", 94, 20, 300, 40, F_H2, P_WHITE, DT_LEFT | DT_TOP);
-    tx(dc, "R E S U L T   R E P O R T", 96, 58, 360, 16, F_CAP,
-       RGB(150, 157, 166), DT_LEFT | DT_TOP);
+    tx(dc, "本局结算", 94, 48, 300, 40, F_H2, P_INK, DT_LEFT | DT_TOP);
+    tx(dc, "R E S U L T   R E P O R T", 96, 86, 360, 16, F_CAP,
+       RGB(96, 102, 110), DT_LEFT | DT_TOP);
 
     paperCard(dc, 150, 110, 980, 440, 12, P_PAPER, P_INK, 2, true);
 

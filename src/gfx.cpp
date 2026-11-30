@@ -363,29 +363,29 @@ static void paintBackdropImage(HDC dc, int x, int y, int w, int h)
     DeleteDC(mem);
 }
 
-/* 1280x800 的版面：淡粉渐变打底，叠一张半透明山水背景图，上下压黑带 */
+/* 1280x800 的版面：淡粉渐变打底，上下各压一条细黑带，中间是整幅山水图 */
 static void paintBackground(HDC dc)
 {
-    const int TOP_H  = 130;
-    const int BOT_Y  = 748;
+    const int TOP_H  = BAR_TOP_H;
+    const int BOT_Y  = BAR_BOT_Y;
     const int BODY_H = BOT_Y - TOP_H;
 
     /* 1. 底色：上淡粉、下纯白 */
     vGradient(dc, 0, 0, DES_W, DES_H, RGB(255, 240, 246), P_WHITE);
 
-    /* 2. 中部横向渐变：中间最亮，向两侧轻轻加深 */
+    /* 2. 横向渐变：中间最亮，向两侧轻轻加深 */
     hGradient(dc, 0, TOP_H, DES_W / 2, BODY_H, RGB(255, 243, 248), P_WHITE);
     hGradient(dc, DES_W / 2, TOP_H, DES_W - DES_W / 2, BODY_H,
               P_WHITE, RGB(255, 243, 248));
 
-    /* 3. 写意山水背景图：等比铺满正文区，半透明叠在渐变底上 */
+    /* 3. 写意山水背景图：铺满上下两条黑带之间的画面 */
     paintBackdropImage(dc, 0, TOP_H, DES_W, BODY_H);
 
-    /* 4. 上下黑带 */
+    /* 4. 上下细黑带 */
     vGradient(dc, 0, 0, DES_W, TOP_H, RGB(5, 7, 10), RGB(46, 54, 64));
     vGradient(dc, 0, BOT_Y, DES_W, DES_H - BOT_Y, RGB(46, 54, 64), RGB(5, 7, 10));
 
-    /* 5. 黑带与内容区的交界线 */
+    /* 5. 黑带与画卷的交界线 */
     hline(dc, 0, TOP_H - 2, DES_W, RGB(158, 62, 96), 2);
     hline(dc, 0, BOT_Y, DES_W, RGB(158, 62, 96), 2);
 }
@@ -457,11 +457,11 @@ void drawBackdrop(HDC dc)
 
 void drawFooter(HDC dc, const char *left, const char *right)
 {
-    hline(dc, 28, 766, 1224, RGB(54, 62, 72), 1);
-    tx(dc, left, 28, 772, 1000, 22, F_SMALL, RGB(130, 138, 148),
+    hline(dc, 28, BAR_BOT_Y + 4, 1224, RGB(54, 62, 72), 1);
+    tx(dc, left, 28, BAR_BOT_Y + 8, 1000, 22, F_SMALL, RGB(130, 138, 148),
        DT_LEFT | DT_VCENTER | DT_SINGLELINE);
     if (right != NULL && right[0] != '\0')
-        tx(dc, right, 1052, 772, 200, 22, F_SMALL, RGB(120, 128, 138),
+        tx(dc, right, 1052, BAR_BOT_Y + 8, 200, 22, F_SMALL, RGB(120, 128, 138),
            DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
 }
 
@@ -471,13 +471,6 @@ int bestScore()
     for (int i = 0; i < g.recCount; ++i)
         if (g.recs[i].score > b) b = g.recs[i].score;
     return b;
-}
-
-int playerLevel()
-{
-    int lv = 1 + bestScore() / 150;
-    if (lv > 99) lv = 99;
-    return lv;
 }
 
 void drawPlayingCard(HDC dc, int x, int y, int w, int h,

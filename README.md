@@ -105,8 +105,8 @@ swapping sound effects.
 
 The background is drawn by `paintBackground`: a pink-to-white gradient base, a semi-transparent
 ink-wash landscape (`图片\背景.bmp`, with the watermark at the bottom of the original image
-cropped away) composited on top, and finally two gradient black bands pressed against the top
-and bottom edges. The image is scaled with “cover” semantics and centre cropping, so it is never
+cropped away) composited on top, framed by a thin gradient black band at both the top and the bottom
+edge (40 px each, `BAR_TOP_H` / `BAR_BOT_Y`). The image is scaled with “cover” semantics and centre cropping, so it is never
 stretched. The opacity of the `AlphaBlend` composite is controlled by `BG_ALPHA` — raise it for
 a more vivid picture, lower it for clearer text. Everything is laid out on a 1280×800 logical
 canvas; the backdrop is rendered once at the real pixel size into a cached bitmap, and every
@@ -291,7 +291,8 @@ VS Code 默认用 clangd 提供 C/C++ 提示，而 clangd 自带的是 MSVC 头�
 如果 exe 旁边存在 `音频\` 目录，会优先使用外置素材（方便替换音效）。
 
 界面背景由 `paintBackground` 画：淡粉到白的渐变打底，上面半透明叠一张写意山水图（`图片\背景.bmp`，
-已裁掉原图底部的水印），最后压上下两条带渐变的黑色横带。背景图按「等比铺满、居中裁边」缩放，
+已裁掉原图底部的水印），上下各压一条带渐变的细黑带（`BAR_TOP_H` / `BAR_BOT_Y`，各 40 像素），
+山水图铺满两条黑带之间的整块画面。背景图按「等比铺满、居中裁边」缩放，
 不拉伸变形；`AlphaBlend` 的不透明度由 `BG_ALPHA` 控制，调高画面更清晰、调低文字更清楚。
 图按 1280×800 逻辑坐标绘制，首次绘制时按实际像素渲染成位图缓存，之后每帧只贴一次图；
 背景图资源缺失（例如没编资源）时自动退回纯渐变底，界面依旧完整。

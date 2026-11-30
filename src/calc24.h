@@ -23,6 +23,8 @@ using std::string;
 
 static const int  DES_W        = 1280;         /* 设计画布宽（逻辑单位）     */
 static const int  DES_H        = 800;          /* 设计画布高                 */
+static const int  BAR_TOP_H    = 40;           /* 顶部黑边高度（与底部黑带等高） */
+static const int  BAR_BOT_Y    = 760;          /* 底部黑条起始       */
 static const int  CARD_COUNT   = 4;            /* 每题牌数                   */
 static const int  ROUND_COUNT  = 3;            /* 每局题数                   */
 static const int  MAX_NAME     = 32;           /* 姓名缓冲字节数             */
@@ -273,7 +275,6 @@ Fraction makeFraction(long long n, long long d);
 void normalizeRecords(Record list[], int &count);
 void paperCard(HDC dc, int x, int y, int w, int h, int cut, COLORREF fill, COLORREF border, int t, bool shadow);
 bool playSfx(int id);
-int playerLevel();
 void polySolid(HDC dc, const POINT *p, int n, COLORREF c);
 void resetState();
 void resumeBgm();
