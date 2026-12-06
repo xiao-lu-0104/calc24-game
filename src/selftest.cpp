@@ -97,7 +97,12 @@ void exportShots()
     g_scale = 2.0;                  /* 报告插图用 2 倍高清导出 */
 
     resetState();
-    fillSampleRecords();
+    {
+        /* rank.txt has real scores -> use them for the menu stats too */
+        int realN = loadRecords(g.recs, MAX_RECORDS);
+        if (realN >= 9) { g.recCount = realN; sortRecords(g.recs, g.recCount); }
+        else            { fillSampleRecords(); }
+    }
     saveBmp(screen, sc(DES_W), sc(DES_H), "gui_menu.bmp");
 
     g.screen = SCR_DIFF;
@@ -113,7 +118,12 @@ void exportShots()
     resetState();
 
     g.screen   = SCR_RANK;
-    fillSampleRecords();
+    {
+        /* rank.txt 有真实成绩时优先用真实数据，否则退回示例 */
+        int realN = loadRecords(g.recs, MAX_RECORDS);
+        if (realN >= 9) { g.recCount = realN; sortRecords(g.recs, g.recCount); }
+        else            { fillSampleRecords(); }
+    }
     saveBmp(screen, sc(DES_W), sc(DES_H), "gui_rank.bmp");
 
     fillDemoGame();
