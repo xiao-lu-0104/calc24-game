@@ -313,29 +313,30 @@ static void menuHero(HDC dc)
        RGB(110, 110, 110), DT_LEFT | DT_TOP);
     emblem(dc, x + 514, y + 30, 22, P_PINK, P_PINK_D);
 
-    tx(dc, "24", x + 20, y + 30, 170, 120, F_NUM_XXL, P_INK, DT_LEFT | DT_TOP);
+    tx(dc, "24点游戏", x + 24, y + 62, 232, 56, F_COVER, P_INK,
+       DT_LEFT | DT_TOP);
 
-    vline(dc, x + 170, y + 44, 114, P_INK, 3);
-    vline(dc, x + 176, y + 44, 114, RGB(160, 160, 160), 1);
+    vline(dc, x + 250, y + 44, 114, P_INK, 3);
+    vline(dc, x + 256, y + 44, 114, RGB(160, 160, 160), 1);
 
-    cutFill(dc, x + 190, y + 40, 126, 22, 3, P_PINK);
+    cutFill(dc, x + 272, y + 40, 126, 22, 3, P_PINK);
     {
         char tag[64];
         snprintf(tag, sizeof(tag), "当前难度 · %s", LEVELS[g.diff].name);
-        tx(dc, tag, x + 190, y + 41, 126, 20, F_TINY, P_WHITE,
+        tx(dc, tag, x + 272, y + 41, 126, 20, F_TINY, P_WHITE,
            DT_CENTER | DT_VCENTER | DT_SINGLELINE);
     }
 
-    tx(dc, "开始对局", x + 190, y + 66, 190, 52, F_HERO, P_INK,
+    tx(dc, "开始对局", x + 272, y + 66, 190, 52, F_HERO, P_INK,
        DT_LEFT | DT_TOP);
     {
         char info[96];
         const Difficulty &cd = LEVELS[g.diff];
         snprintf(info, sizeof(info), "3 题一局 · %d 秒 / 题", cd.limitSec);
-        tx(dc, info, x + 190, y + 120, 190, 22, F_SMALL, P_INK2,
+        tx(dc, info, x + 272, y + 120, 190, 22, F_SMALL, P_INK2,
            DT_LEFT | DT_TOP);
         snprintf(info, sizeof(info), "单题满分 %d 分", cd.baseScore + cd.bonusScore);
-        tx(dc, info, x + 190, y + 142, 190, 20, F_SMALL,
+        tx(dc, info, x + 272, y + 142, 190, 20, F_SMALL,
            RGB(110, 110, 110), DT_LEFT | DT_TOP);
     }
 

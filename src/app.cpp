@@ -18,6 +18,7 @@ HFONT  F_NUM_M  = NULL;      /* 数字 26                              */
 HFONT  F_NUM_L  = NULL;      /* 数字 38                              */
 HFONT  F_NUM_XL = NULL;      /* 数字 64                              */
 HFONT  F_NUM_XXL= NULL;      /* 数字 104                             */
+HFONT  F_COVER  = NULL;      /* 封面大标题 44                          */
 HFONT  F_CARD_NUM = NULL;    /* 牌面点数 76                          */
 HFONT  F_VERT   = NULL;      /* 竖排标题 48                          */
 HFONT  F_WATER  = NULL;      /* 背景水印 250                         */
@@ -963,6 +964,7 @@ void initFonts()
     F_NUM_L    = mkFont(38, FW_SEMIBOLD, "Bahnschrift");
     F_NUM_XL   = mkFont(64, FW_SEMIBOLD, "Bahnschrift");
     F_NUM_XXL  = mkFont(104, FW_BOLD,    "Bahnschrift");
+    F_COVER    = mkFont(44,  FW_BOLD,    "微软雅黑");
     F_CARD_NUM = mkFont(76, FW_BOLD,     "Bahnschrift");
     F_VERT     = mkFont(48, FW_SEMIBOLD, "微软雅黑");
     F_WATER    = mkFont(250, FW_BOLD,    "Bahnschrift");
@@ -995,6 +997,7 @@ void freeFonts()
     HFONT *f[] = { &F_HERO, &F_H1, &F_H2, &F_H3, &F_BODY, &F_SMALL, &F_TINY,
                    &F_CAP, &F_NUM, &F_NUM_M, &F_NUM_L, &F_NUM_XL, &F_NUM_XXL,
                    &F_CARD_NUM, &F_VERT, &F_WATER, &F_WATER_ZH, &F_MONO, &F_EDIT,
+                   &F_COVER,
                    &F_SUIT_S, &F_SUIT_M, &F_SUIT_L };
     for (int i = 0; i < (int)(sizeof(f) / sizeof(f[0])); ++i) {
         if (*f[i] != NULL) { DeleteObject(*f[i]); *f[i] = NULL; }

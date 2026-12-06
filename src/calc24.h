@@ -122,6 +122,7 @@ extern HFONT     F_NUM_M;   /* 数字 26                              */
 extern HFONT     F_NUM_L;   /* 数字 38                              */
 extern HFONT     F_NUM_XL;   /* 数字 64                              */
 extern HFONT     F_NUM_XXL;   /* 数字 104                             */
+extern HFONT     F_COVER;     /* 封面大标题 44                          */
 extern HFONT     F_CARD_NUM;   /* 牌面点数 76                          */
 extern HFONT     F_VERT;   /* 竖排标题 48                          */
 extern HFONT     F_WATER;   /* 背景水印 250                         */
