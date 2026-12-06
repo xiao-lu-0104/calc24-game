@@ -256,7 +256,7 @@ static void menuLeftColumn(HDC dc)
     hline(dc, 58, 118, 70, P_PINK, 3);
     vline(dc, 136, 132, 338, RGB(255, 226, 238), 1);
 
-    tx(dc, "24", 140, 100, 440, 300, F_WATER, RGB(255, 216, 230),
+    tx(dc, "24µ„”Œœ∑", 140, 336, 560, 110, F_WATER_ZH, RGB(255, 198, 220),
        DT_LEFT | DT_TOP);
 
     tx(dc, g.player[0] ? g.player : "ÕÊº“", 58, 486, 300, 56, F_HERO,

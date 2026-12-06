@@ -125,6 +125,7 @@ extern HFONT     F_NUM_XXL;   /* 数字 104                             */
 extern HFONT     F_CARD_NUM;   /* 牌面点数 76                          */
 extern HFONT     F_VERT;   /* 竖排标题 48                          */
 extern HFONT     F_WATER;   /* 背景水印 250                         */
+extern HFONT     F_WATER_ZH;/* 中文水印 120                         */
 extern HFONT     F_MONO;   /* 等宽数字 24                          */
 extern HFONT     F_EDIT;   /* 输入框（设备单位）                   */
 extern HFONT     F_SUIT_S;   /* 花色 26                              */
